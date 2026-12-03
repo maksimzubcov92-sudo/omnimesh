@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OMNIMESH — One Neural 3D Engine</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="OMNIMESH home"><span class="brand-mark">O</span><span>OMNIMESH</span></a>
+      <div class="top-meta"><span class="live-dot"></span><span id="apiState">SYSTEM CHECK</span><span class="version">CORE / 0.6.2</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">ONE NEURAL NETWORK · ONE CHECKPOINT</p>
+        <h1>Одно фото.<br/><span>Одна нейросеть.</span></h1>
+        <p class="subhead">OMNIMESH Core — единая собственная 3D-модель. Сторонние исследования используются только как источник знаний при её обучении, а не как отдельные генераторы для пользователя.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-panel panel">
+          <div class="panel-head"><div><p class="eyebrow">01 / ИЗОБРАЖЕНИЕ</p><h2>Исходное изображение</h2></div><span class="muted">PNG · JPG · WEBP</span></div>
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+            <div class="drop-icon">＋</div>
+            <strong id="dropTitle">Перетащи фото сюда</strong>
+            <span id="dropSubtitle">или выбери 1–4 файла · до 20 МБ каждый</span>
+          </label>
+          <div id="previewGrid" class="preview-grid" hidden></div>
+          <p id="uploadWarnings" class="upload-warnings" hidden></p>
+          <p class="view-order-hint">Можно загрузить 1–4 фото одного объекта. Для каждого фото укажи ракурс в карточке: спереди, справа, сзади, слева или сверху. Не загружай разные объекты.</p>
+          <div class="controls">
+            <button id="generateBtn" class="primary" disabled>Создать 3D <span>↗</span></button>
+          </div>
+          <p class="fineprint" id="engineNotice">Проверяем состояние OMNIMESH Core…</p>
+        </div>
+
+        <aside class="models-panel panel">
+          <div class="panel-head"><div><p class="eyebrow">02 / ЕДИНАЯ МОДЕЛЬ</p><h2>OMNIMESH Core</h2></div><span class="muted">SINGLE MODEL</span></div>
+          <div class="core-card">
+            <div class="core-emblem">O</div>
+            <div class="model-name">OMNIMESH Core</div>
+            <div class="model-desc">Одна нейросеть · один checkpoint · один результат</div>
+            <span id="coreState" class="state missing">CHECKING</span>
+          </div>
+          <div class="core-details">
+            <div><span class="muted">АРХИТЕКТУРА</span><strong>Shared encoder + 3D decoder</strong></div>
+            <div><span class="muted">РЕЖИМ</span><strong>Одна модель при генерации</strong></div>
+            <div><span class="muted">УСТРОЙСТВО</span><strong id="coreDevice">Проверяется</strong></div>
+          </div>
+          <p class="core-message" id="coreMessage">Проверяем единый checkpoint…</p>
+        </aside>
+      </section>
+
+      <section class="job-panel panel" id="jobPanel" hidden>
+        <div class="panel-head"><div><p class="eyebrow">03 / ГЕНЕРАЦИЯ</p><h2 id="jobTitle">OMNIMESH Core</h2></div><span class="job-status" id="jobStatus">QUEUED</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="progress-meta"><span id="progressMessage">Подготовка единой нейросети</span><strong id="progressValue">0%</strong></div>
+        <div id="resultList" class="result-list"></div>
+        <p id="jobError" class="error-text" hidden></p>
+      </section>
+
+      <section class="studio panel" id="studio" hidden>
+        <div class="panel-head"><div><p class="eyebrow">04 / РЕЗУЛЬТАТ</p><h2>Твоя 3D-модель</h2></div><a id="downloadBtn" class="download" href="#" download>Скачать GLB ↓</a></div>
+        <div class="viewer-wrap"><canvas id="viewer"></canvas><div class="viewer-placeholder" id="viewerPlaceholder">3D preview will appear here</div><div class="viewer-tag">OMNIMESH CORE · 3D</div></div>
+        <div class="output-meta"><div><span class="muted">ГЕНЕРАТОР</span><strong id="selectedModel">OMNIMESH Core</strong></div><div><span class="muted">АРХИТЕКТУРА</span><strong id="selectionMethod">One trained neural network</strong></div></div>
+        <pre id="reportText" class="report"></pre>
+        <section class="feedback-panel" id="feedbackPanel" hidden>
+          <div class="panel-head"><div><p class="eyebrow">05 / ОБРАТНАЯ СВЯЗЬ</p><h2>Оцени результат</h2></div><span class="muted">ЛОКАЛЬНО</span></div>
+          <div class="feedback-actions">
+            <button type="button" class="feedback-button" data-rating="5">👍 Хорошо</button>
+            <button type="button" class="feedback-button secondary" data-rating="1">👎 Плохо</button>
+          </div>
+          <label class="consent-row"><input id="trainingConsent" type="checkbox" /> Я подтверждаю, что имею права на эти фото, и отдельно разрешаю использовать их и результат для будущего улучшения OMNIMESH. Согласие необязательно.</label>
+          <p id="feedbackStatus" class="fineprint" aria-live="polite">Фотографии не отправляются во внешние сервисы. Без отдельного согласия они не добавляются в набор обратной связи.</p>
+        </section>
+      </section>
+    </main>
+    <footer><span>OMNIMESH / ONE NEURAL MODEL</span><span>СТОРОННИЕ МОДЕЛИ НЕ ЗАПУСКАЮТСЯ ПРИ ГЕНЕРАЦИИ</span></footer>
+  </div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

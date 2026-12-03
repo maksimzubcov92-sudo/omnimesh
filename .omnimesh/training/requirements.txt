@@ -1,0 +1,8 @@
+# PyTorch is NOT listed here on purpose: the CUDA build must come from PyTorch's own wheel index and
+# match your NVIDIA driver. scripts/ensure_torch.py (run by Auto Train.bat / `omnimesh setup`)
+# detects the GPU, installs the right CUDA build and verifies a real GPU kernel.
+numpy>=1.26,<3
+Pillow>=10,<12
+scikit-image>=0.23,<1
+scipy>=1.12,<2
+trimesh>=4.4,<5

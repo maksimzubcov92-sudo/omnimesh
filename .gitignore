@@ -1,0 +1,40 @@
+# Virtual environments and installed engines (recreated by Start.bat)
+.omnimesh/.venv/
+.venv/
+.omnimesh/tools/
+
+# Generated data, renders, logs and caches
+.omnimesh/data/
+.omnimesh/auto_run/
+.omnimesh/autonomy_runs/
+.omnimesh/outputs/
+.omnimesh/logs/
+.omnimesh/external/
+.omnimesh/.omnimesh_cache/
+.omnimesh/.pytest_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Model weights and 3D assets
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.glb
+*.fbx
+*.obj
+*.stl
+*.ply
+
+# Local config and databases
+.env
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+{
+  "format": "omnim-encoder-default-v1",
+  "default_backbone": "native",
+  "selection_status": "not_compared",
+  "note": "Native remains the default until a paired real-photo validation ablation shows a statistically supported improvement."
+}
